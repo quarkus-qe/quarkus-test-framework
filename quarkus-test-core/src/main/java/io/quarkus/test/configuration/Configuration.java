@@ -201,6 +201,7 @@ public final class Configuration {
         JAVA_ENABLE_PREVIEW("enable-java-preview"),
         IGNORE_KNOWN_ISSUE("global.ignore-known-issue"),
         CLI_CMD("quarkus.cli.cmd"),
+        CLI_TEST_WITH_LATEST_RELEASED("cli.snapshot.test-released-quarkus"),
         CONTAINER_REGISTRY_URL("container.registry-url"),
         CONTAINER_PREFIX("docker-container-prefix"),
         S2I_MAVEN_REMOTE_REPOSITORY("s2i.maven.remote.repository"),
