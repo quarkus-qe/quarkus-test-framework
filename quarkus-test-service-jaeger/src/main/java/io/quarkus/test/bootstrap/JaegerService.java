@@ -29,6 +29,14 @@ public class JaegerService extends BaseService<JaegerService> {
     }
 
     public String getTraceV3Url() {
-        return getPropertyFromContext(JAEGER_TRACE_URL_PROPERTY.getName()) + "/api/v3/traces";
+        return getBasicV3ApiUrl() + "/traces";
+    }
+
+    public String getOperationsUrl() {
+        return getBasicV3ApiUrl() + "/operations";
+    }
+
+    public String getBasicV3ApiUrl() {
+        return getPropertyFromContext(JAEGER_TRACE_URL_PROPERTY.getName()) + "/api/v3";
     }
 }

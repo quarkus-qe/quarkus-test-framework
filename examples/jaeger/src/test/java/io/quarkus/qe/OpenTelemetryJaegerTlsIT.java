@@ -72,5 +72,13 @@ public class OpenTelemetryJaegerTlsIT {
                 .body("result.resourceSpans[0].scopeSpans[0].spans[0].name", equalTo(OPERATION))
                 .body("result.resourceSpans[0].scopeSpans[0].spans[0].events.name",
                         hasItems("ClientResource called")));
+
+        given()
+                .queryParam("service", SERVICE_NAME)
+                .get(jaeger.getOperationsUrl())
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .body("operations", hasSize(1))
+                .body("operations.name.flatten()", hasItems(OPERATION));
     }
 }

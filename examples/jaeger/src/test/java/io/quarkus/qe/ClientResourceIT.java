@@ -11,6 +11,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.http.HttpStatus;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import io.quarkus.test.bootstrap.JaegerService;
@@ -18,6 +19,7 @@ import io.quarkus.test.bootstrap.RestService;
 import io.quarkus.test.scenarios.QuarkusScenario;
 import io.quarkus.test.services.JaegerContainer;
 import io.quarkus.test.services.QuarkusApplication;
+import io.restassured.response.Response;
 
 @QuarkusScenario
 public class ClientResourceIT {
@@ -58,5 +60,13 @@ public class ClientResourceIT {
                 .body("result.resourceSpans[0].scopeSpans[0].spans[0].name", equalTo(OPERATION))
                 .body("result.resourceSpans[0].scopeSpans[0].spans[0].events.name",
                         hasItems("ClientResource called")));
+
+        Response response = given()
+                .queryParam("service", SERVICE_NAME)
+                .get(jaeger.getOperationsUrl());
+        Assertions.assertEquals(HttpStatus.SC_OK, response.getStatusCode());
+        Assertions.assertEquals(OPERATION, response.body().jsonPath().getString("operations[0].name"));
+        Assertions.assertEquals("server", response.body().jsonPath().getString("operations[0].spanKind"));
     }
+
 }
