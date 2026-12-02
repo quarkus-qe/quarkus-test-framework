@@ -101,7 +101,7 @@ jobs:
       - uses: ./.github/actions/use-docker-mirror
       - name: Build in JVM mode
         run: |
-          mvn -B --no-transfer-progress -fae clean install -Pframework,examples -Drun-cli-tests -Dts.quarkus.cli.cmd="${PWD}/quarkus-dev-cli" -Dquarkus.platform.version="${{ matrix.platform-version }}" -Dquarkus.version="${{ matrix.quarkus-version }}"
+          mvn -B --no-transfer-progress -fae clean install -Pframework,examples -Drun-cli-tests -Dts.quarkus.cli.cmd="${PWD}/quarkus-dev-cli" -Dquarkus.platform.version="${{ matrix.platform-version }}" -Dquarkus.version="${{ matrix.quarkus-version }}" -Dts.global.cli.snapshot.test-released-quarkus=false
       - name: Detect flaky tests
         id: flaky-test-detector
         shell: bash
@@ -160,7 +160,7 @@ jobs:
       - uses: ./.github/actions/use-docker-mirror
       - name: Build
         run: |
-          mvn -B --no-transfer-progress -fae -s .github/mvn-settings.xml clean install -Pframework,examples,native -Drun-cli-tests -Dts.quarkus.cli.cmd="${PWD}/quarkus-dev-cli" -Dquarkus.platform.version="${{ matrix.platform-version }}" -Dquarkus.version="${{ matrix.quarkus-version }}"
+          mvn -B --no-transfer-progress -fae -s .github/mvn-settings.xml clean install -Pframework,examples,native -Drun-cli-tests -Dts.quarkus.cli.cmd="${PWD}/quarkus-dev-cli" -Dquarkus.platform.version="${{ matrix.platform-version }}" -Dquarkus.version="${{ matrix.quarkus-version }}" -Dts.global.cli.snapshot.test-released-quarkus=false
       - name: Detect flaky tests
         id: flaky-test-detector
         shell: bash
