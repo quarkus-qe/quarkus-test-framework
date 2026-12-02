@@ -13,6 +13,7 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.TestTemplateInvocationContext;
 import org.junit.jupiter.api.extension.TestTemplateInvocationContextProvider;
 
+import io.quarkus.test.configuration.Configuration;
 import io.quarkus.test.configuration.PropertyLookup;
 import io.quarkus.test.extensions.TestQuarkusCliTemplateContext.QuarkusVersion;
 import io.quarkus.test.scenarios.TestQuarkusCli;
@@ -26,7 +27,8 @@ import io.quarkus.test.services.quarkus.model.QuarkusProperties;
 public class TestQuarkusCliExtension implements TestTemplateInvocationContextProvider {
 
     private static final String QUARKUS_UPSTREAM_VERSION = "-SNAPSHOT";
-    private static final PropertyLookup RUN_WITH_LATEST_RELEASED = new PropertyLookup("cli.snapshot.test-released-quarkus",
+    private static final PropertyLookup RUN_WITH_LATEST_RELEASED = new PropertyLookup(
+            Configuration.Property.CLI_TEST_WITH_LATEST_RELEASED.getName(),
             "true");
 
     @Override
