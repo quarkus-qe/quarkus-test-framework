@@ -13,7 +13,7 @@
     <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
     <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
     <!-- The version will be overloaded in the test, so no need to update it manually, unless the test fails -->
-    <quarkus.platform.version>3.33.4</quarkus.platform.version>
+    <quarkus.platform.version>3.33.5</quarkus.platform.version>
     <skipITs>true</skipITs>
     <surefire-plugin.version>3.0.0</surefire-plugin.version>
   </properties>
