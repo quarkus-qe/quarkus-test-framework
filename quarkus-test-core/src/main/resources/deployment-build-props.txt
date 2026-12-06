@@ -1664,6 +1664,7 @@ quarkus.package.jar.manifest.add-implementation-entries
 quarkus.package.jar.manifest.attributes."attribute-name"
 quarkus.package.jar.manifest.sections."section-name"
 quarkus.package.jar.tree-shake.excluded-artifacts
+quarkus.package.jar.tree-shake.keep-classes
 quarkus.package.jar.tree-shake.mode
 quarkus.package.jar.type
 quarkus.package.jar.user-configured-ignored-entries
