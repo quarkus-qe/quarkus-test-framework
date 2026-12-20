@@ -1650,6 +1650,7 @@ quarkus.package.jar.aot.additional-recording-args
 quarkus.package.jar.aot.enabled
 quarkus.package.jar.aot.phase
 quarkus.package.jar.aot.type
+quarkus.package.jar.aot.use-container
 quarkus.package.jar.compress
 quarkus.package.jar.crac.enabled
 quarkus.package.jar.decompiler.enabled
